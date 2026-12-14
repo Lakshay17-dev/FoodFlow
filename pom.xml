@@ -16,16 +16,7 @@
     <description>Distributed Food Delivery Microservices Platform</description>
 
     <modules>
-        <module>common</module>
         <module>services/discovery-server</module>
-        <module>services/api-gateway</module>
-        <module>services/user-service</module>
-        <module>services/restaurant-service</module>
-        <module>services/menu-service</module>
-        <module>services/order-service</module>
-        <module>services/payment-service</module>
-        <module>services/delivery-service</module>
-        <module>services/notification-service</module>
     </modules>
 
     <properties>
