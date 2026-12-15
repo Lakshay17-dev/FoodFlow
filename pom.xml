@@ -17,6 +17,7 @@
 
     <modules>
         <module>services/discovery-server</module>
+        <module>services/api-gateway</module>
     </modules>
 
     <properties>
