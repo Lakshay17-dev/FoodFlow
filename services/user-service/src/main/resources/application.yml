@@ -1,0 +1,39 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: user-service
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/users_db
+    username: users_svc
+    password: ${USERS_DB_PASSWORD}
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+
+  flyway:
+    enabled: true
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
+
+foodflow:
+  jwt:
+    secret: ${JWT_SECRET}
+    issuer: foodflow-user-service
+    access-token-minutes: 15
+    refresh-token-days: 7
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
