@@ -18,6 +18,7 @@
     <modules>
         <module>services/menu-service</module>
         <module>foodflow-common</module>
+        <module>foodflow-messaging</module>
         <module>services/discovery-server</module>
         <module>services/api-gateway</module>
         <module>services/user-service</module>
@@ -54,6 +55,11 @@
                <groupId>com.foodflow</groupId>
                <artifactId>foodflow-common</artifactId>
                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.foodflow</groupId>
+                <artifactId>foodflow-messaging</artifactId>
+                <version>${project.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>
