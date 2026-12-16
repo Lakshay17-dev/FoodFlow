@@ -16,6 +16,7 @@
     <description>Distributed Food Delivery Microservices Platform</description>
 
     <modules>
+        <module>foodflow-common</module>
         <module>services/discovery-server</module>
         <module>services/api-gateway</module>
          <module>services/user-service</module>
@@ -46,6 +47,11 @@
                 <version>${spring-cloud.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
+            </dependency>
+            <dependency>
+               <groupId>com.foodflow</groupId>
+               <artifactId>foodflow-common</artifactId>
+               <version>${project.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>
