@@ -1,0 +1,31 @@
+﻿server:
+  port: 8083
+
+spring:
+  application:
+    name: menu-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/menu_db
+    username: menu_svc
+    password: ${MENU_DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
+
+foodflow:
+  jwt:
+    secret: ${JWT_SECRET}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

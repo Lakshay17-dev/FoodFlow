@@ -16,10 +16,11 @@
     <description>Distributed Food Delivery Microservices Platform</description>
 
     <modules>
+        <module>services/menu-service</module>
         <module>foodflow-common</module>
         <module>services/discovery-server</module>
         <module>services/api-gateway</module>
-         <module>services/user-service</module>
+        <module>services/user-service</module>
         <module>services/restaurant-service</module>
     </modules>
 
