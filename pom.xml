@@ -17,6 +17,7 @@
 
     <modules>
         <module>services/menu-service</module>
+        <module>services/order-service</module>
         <module>foodflow-common</module>
         <module>foodflow-messaging</module>
         <module>services/discovery-server</module>
