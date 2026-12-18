@@ -6,7 +6,7 @@ import java.util.UUID;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 
-/** Payload records, version 1. Breaking changes require a new event version. */
+/** Payload records, version 1. Add fields only as optional; renames or removals need a new version. */
 public final class Events {
 
     private Events() {
@@ -32,5 +32,33 @@ public final class Events {
     }
 
     public record RestaurantRejected(UUID orderId, UUID restaurantId, String reason) {
+    }
+
+    public record PaymentAuthorized(
+            UUID orderId,
+            UUID paymentId,
+            UUID customerId,
+            UUID restaurantId,
+            @JsonFormat(shape = JsonFormat.Shape.STRING) BigDecimal amount,
+            String currency) {
+    }
+
+    public record PaymentFailed(UUID orderId, UUID customerId, String reason) {
+    }
+
+    public record PaymentCaptured(UUID orderId, UUID paymentId) {
+    }
+
+    public record PaymentVoided(UUID orderId, UUID paymentId, String reason) {
+    }
+
+    public record DeliveryAssigned(UUID orderId, UUID deliveryId, UUID partnerId, String partnerName) {
+    }
+
+    public record DeliveryAssignmentFailed(UUID orderId, String reason) {
+    }
+
+    /** status is an Order status name: OUT_FOR_DELIVERY or DELIVERED. */
+    public record DeliveryStatusChanged(UUID orderId, UUID deliveryId, String status) {
     }
 }
